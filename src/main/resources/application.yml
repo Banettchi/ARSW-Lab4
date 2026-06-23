@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: blueprints-api
+
+# ─── Perfil por defecto: memoria (sin base de datos) ───────────────────────────
+---
+spring:
+  config:
+    activate:
+      on-profile: "!postgres"
+  jpa:
+    enabled: false
+
+# ─── Perfil postgres: JPA + PostgreSQL ─────────────────────────────────────────
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: jdbc:postgresql://localhost:5432/blueprints
+    username: blueprints
+    password: blueprints
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
